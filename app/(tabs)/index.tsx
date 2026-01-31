@@ -1,98 +1,166 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
 import { HelloWave } from '@/components/hello-wave';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { Image } from 'expo-image';
 import { Link } from 'expo-router';
+import React, { useState } from 'react';
+import {
+  Alert,
+  Platform,
+  Pressable,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  TextInput,
+  View,
+} from 'react-native';
 
 export default function HomeScreen() {
+  const [inputText, setInputText] = useState('');
+
+  const handlePress = () => Alert.alert('Press!', `You typed: ${inputText}`);
+  const handlePressIn = () => Alert.alert('Press In!', 'Button pressed down!');
+  const handlePressOut = () => Alert.alert('Press Out!', 'Button released!');
+  const handleLongPress = () => Alert.alert('Long Press!', 'You held the button!');
+
   return (
     <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
+      headerBackgroundColor={{ light: '#000', dark: '#000' }}
       headerImage={
         <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
+          source={require('@/assets/images/supra.png')} // MK4 Supra
+          style={styles.supraImage}
         />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+      }
+    >
+      <SafeAreaView style={{ flex: 1, backgroundColor: 'black' }}>
+        <View style={{ flex: 1, padding: 15 }}>
+          {/* Buttons + Input at the top */}
+          <ThemedView style={[styles.stepContainer, { backgroundColor: 'transparent' }]}>
+            <ThemedText type="subtitle" style={{ fontSize: 16 }}>
+              Interactive Demo
+            </ThemedText>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
+            <TextInput
+              style={[styles.input, { color: 'white', backgroundColor: '#222' }]}
+              placeholder="Type something..."
+              placeholderTextColor="#ccc"
+              value={inputText}
+              onChangeText={setInputText}
+            />
+
+            <Pressable style={styles.pressable} onPress={handlePress}>
+              <ThemedText type="subtitle" style={{ fontSize: 14 }}>
+                Press Me
+              </ThemedText>
+            </Pressable>
+
+            <Pressable style={styles.pressable} onPressIn={handlePressIn}>
+              <ThemedText type="subtitle" style={{ fontSize: 14 }}>
+                Press In
+              </ThemedText>
+            </Pressable>
+
+            <Pressable style={styles.pressable} onPressOut={handlePressOut}>
+              <ThemedText type="subtitle" style={{ fontSize: 14 }}>
+                Press Out
+              </ThemedText>
+            </Pressable>
+
+            <Pressable style={styles.pressable} onLongPress={handleLongPress}>
+              <ThemedText type="subtitle" style={{ fontSize: 14 }}>
+                Long Press
+              </ThemedText>
+            </Pressable>
+          </ThemedView>
+
+          {/* Scrollable text box below */}
+          <View style={styles.scrollableTextContainer}>
+            <ScrollView
+              showsVerticalScrollIndicator={true}
+              nestedScrollEnabled={true} // important to make scroll work
+            >
+              {/* Welcome Section */}
+              <ThemedView style={[styles.titleContainer, { backgroundColor: 'transparent' }]}>
+                <ThemedText type="title" style={{ fontSize: 18 }}>
+                  Welcome to the Demo!
+                </ThemedText>
+                <HelloWave />
+              </ThemedView>
+
+              {/* Step 1 */}
+              <ThemedView style={[styles.stepContainer, { backgroundColor: 'transparent' }]}>
+                <ThemedText type="subtitle" style={{ fontSize: 14 }}>
+                  Step 1: Introduction
+                </ThemedText>
+                <ThemedText style={{ fontSize: 12 }}>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+                  incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+                  exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. 
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+                  incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+                  exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                </ThemedText>
+              </ThemedView>
+
+              {/* Step 2 */}
+              <ThemedView style={[styles.stepContainer, { backgroundColor: 'transparent' }]}>
+                <Link href="/modal">
+                  <Link.Trigger>
+                    <ThemedText type="subtitle" style={{ fontSize: 14 }}>
+                      Step 2: Explore
+                    </ThemedText>
+                  </Link.Trigger>
+                  <Link.Preview />
+                </Link>
+                <ThemedText style={{ fontSize: 12 }}>
+                  Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et
+                  commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.
+                  Integer in mauris eu nibh euismod gravida. Duis ac tellus et risus vulputate vehicula.
+                  Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et
+                  commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.
+                </ThemedText>
+              </ThemedView>
+            </ScrollView>
+          </View>
+        </View>
+      </SafeAreaView>
     </ParallaxScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  titleContainer: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 8 },
+  stepContainer: { gap: 6, marginBottom: 8 },
+  supraImage: {
+    width: '100%',
+    height: 250, // header height
+    resizeMode: 'cover',
+    marginBottom: 10,
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: '#888',
+    borderRadius: 6,
+    padding: 8,
+    marginBottom: 10,
+    fontSize: 14,
+  },
+  pressable: {
+    backgroundColor: '#c7e70ed0',
+    padding: 10,
+    borderRadius: 6,
     alignItems: 'center',
-    gap: 8,
+    marginTop: 6,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  scrollableTextContainer: {
+    height: 300, // fixed height for text scroll
+    marginTop: 15,
+    borderWidth: 1,
+    borderColor: '#444',
+    borderRadius: 8,
+    padding: 10,
+    backgroundColor: '#111',
   },
 });
